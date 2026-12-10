@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degrees 0 and 1 are both included as explicit normalization equalities.",
+      "clause": "normalized-integral-series",
+      "conclusion": "The witness A has the two vanishing coefficients and is shared by the equation, uniqueness, and parity obligations.",
+      "definitions": "The source ordinary series begins in degree 2. PowerSeries ℤ is the integral formal series ring and coeff selects an ordinary coefficient.",
+      "dependencies": "Mathlib PowerSeries ℤ, constantCoeff, and coeff 1 supply the series and coefficient objects. The source preamble identifies vanishing below degree 2.",
+      "hypotheses": "The two zero conditions come from the summation lower limit in the source. The degree 2 coefficient is determined by the equation.",
+      "nonvacuity": "The recorded generatingSeries is an integral witness. The first two conjuncts of the pinned result give exactly these zero coefficients.",
+      "quantifiers": "The target asks for one witness A in the integral formal series ring.",
+      "scope_and_credit": "Hanna gives the ordinary series beginning at degree 2 in the FORMULA preamble. Lean spells out the normalization when identifying that series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant and linear coefficients of the rational series vanish. Its degree 2 coefficient is 1, consistent with the first source coefficient.",
+      "clause": "source-composition-equation",
+      "conclusion": "The equality compares A composed with X−A to X squared divided by 1−X squared, exactly as in the OEIS FORMULA (1).",
+      "definitions": "A.subst (X - A) means outer A composed with x−A(x). The right side multiplies x squared by the reciprocal of 1−x squared.",
+      "dependencies": "Mathlib subst implements formal composition. invOfUnit with unit 1 implements precisely the displayed inverse in the integral formal series ring.",
+      "hypotheses": "The constant term of X−A vanishes by normalization. The constant coefficient of 1−X squared is the unit 1, so formal substitution and the reciprocal have their intended meanings.",
+      "nonvacuity": "The pinned result supplies the equation for its integral generatingSeries. The OEIS EXAMPLE begins with x squared.",
+      "quantifiers": "The equation is an equality of integral formal power series for the same existential A, which fixes the equation in every degree.",
+      "scope_and_credit": "The composition identity is Hanna’s source FORMULA (1). The later Lean theorem constructs a witness satisfying that published identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses on F require vanishing at degrees 0 and 1. The equality compares the series in all degrees.",
+      "clause": "unique-normalized-solution",
+      "conclusion": "The implication concludes F = A, and the separate existential witness yields the unique normalized series specified by the equation.",
+      "definitions": "F is an alternative candidate generating series. Equality F = A is equality of formal power series, hence fixes every coefficient.",
+      "dependencies": "Uniqueness uses the source normalization and FORMULA (1) in the integral series ring. The fixed Lean declaration supplies the implication at lines 307–309.",
+      "hypotheses": "The uniqueness implication assumes both zero coefficients and the same substituted equation for F. These are its complete antecedents.",
+      "nonvacuity": "The existential normalized witness itself meets the antecedent on F. The pinned result proves the same uniqueness implication for every F.",
+      "quantifiers": "Every F in the same integral formal series ring is compared to the one witness A under the same defining conditions.",
+      "scope_and_credit": "The frozen README identifies uniqueness as part of the Lean target. The OEIS preamble and equation specify the series, and TrureTuring proves this identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source includes n = 2 with k = 2 and A004760(2) = 1. The right side permits only even degrees.",
+      "clause": "source-parity-biconditional",
+      "conclusion": "The biconditional requires both the necessity and sufficiency of belonging to the doubled index set. The dyadic clause expresses that same set.",
+      "definitions": "Odd applies to the actual integer coefficient of the normalized A. A004760(k) is the sequence value at index k and is doubled on the source right side.",
+      "dependencies": "The offset and original condition are in OEIS %O and %C. Coefficient extraction and integer Odd in Lean refer to the same ordinary coefficients.",
+      "hypotheses": "The bound k greater than 1 is strict. It selects the retained values of A004760 after its initial value 0 at index 1.",
+      "nonvacuity": "The source example has a(2) = 1 and a(3) = 2, so its range includes true and false membership and parity instances.",
+      "quantifiers": "The source covers every n from the offset 2 and uses some integer k greater than 1. The Lean conclusion gives the biconditional for every natural degree.",
+      "scope_and_credit": "This is Hanna’s original conjecture in the OEIS COMMENTS field. Its positive, unrestricted proof is credited to the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 1 gives the separate degree 2. The smallest interval has j = 0 and contains m = 3, giving degree 6. Its upper endpoint 4 is excluded.",
+      "clause": "binary-prefix-index-bridge",
+      "conclusion": "A value with the two leading bits 11 and j following bits lies in [3·2^j,4·2^j), and every integer in that interval has that prefix. The source doubles these values.",
+      "definitions": "A004760 starts with 0, 1, 3, 6, 7. A retained value beyond 1 has leading binary digits 11 and j remaining bits.",
+      "dependencies": "The source %C supplies the prefix criterion. The A004760 offset and first values are recorded in the problem archive, and natural-number exponentiation supplies the exact intervals.",
+      "hypotheses": "Removing the first value 0 leaves 1 and those with prefix 11. The dyadic test uses a weak lower bound and a strict upper bound for such values.",
+      "nonvacuity": "The binary values 1 and 3 produce the first two allowed degrees 2 and 6. Each interval starts at an admissible m, giving support at unbounded degrees.",
+      "quantifiers": "The alternative to degree 2 has existential m and j in the natural numbers. The source uses an existential index k, and m is its sequence value.",
+      "scope_and_credit": "The source frames the claim using A004760. The dyadic form is an equivalent presentation of Hanna’s full index set used in the pinned Lean statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0, m = 0 would violate the interval lower bound. For n = 1, no n = 2*m is possible. Neither degree equals 2.",
+      "clause": "zero-extension",
+      "conclusion": "Both sides are false at n = 0 and at n = 1, so the extension preserves the same biconditional throughout the original domain.",
+      "definitions": "The two extra degrees select the constant coefficient and coeff 1 of the same formal series, both set to zero in the target.",
+      "dependencies": "This agreement follows from integer parity of 0 and the natural-numeral equalities and inequalities in the frozen target.",
+      "hypotheses": "The source sum starts at 2. The normalization supplies the extra two coefficients directly.",
+      "nonvacuity": "At each extra degree the biconditional has a determined truth value from normalization and the index set, and the source degrees remain an unbounded range.",
+      "quantifiers": "The universal Lean quantifier ranges over ℕ, including degrees 0 and 1 in addition to all source indices n ≥ 2.",
+      "scope_and_credit": "Hanna’s OEIS sequence begins at index 2. The two additional degrees are the canonical zero extension of its ordinary generating series.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae13ef6a238af92355f1acaf468b2c1d9cf466847322713b09082bbd50bbacb8",
+  "repository": "lean4human/L4H-20261210-114806-E194-hanna-a380558-parity",
+  "reviewer_operation": "site-review-1n3qP_MMyj12_LJWlG2aqU7_sKvwO5vPRjvoQneQXdI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A380558 revision 12 gives the starting index in OFFSET, the complete parity biconditional in COMMENTS, and the ordinary generating series and defining equation in the FORMULA preamble and (1). The frozen manuscript and target retain each item. The A004760 offset excludes its initial zero, leaving value 1 and exactly the dyadic intervals for prefix 11. The same source equation and the two zero coefficients are used for existence and uniqueness. Degrees 0 and 1 extend the statement using the zero coefficients and are excluded from the right side. FORMULA (2) and (3) and the examples describe the same source series and its reversion transform. The COMMENTS field contains the only conjecture in the supplied A380558 text.",
+  "source_digest": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The normalization is $[x^0]A(x)=[x^1]A(x)=0$.",
+      "id": "normalized-integral-series",
+      "lean_fragment": "∃ A : PowerSeries ℤ,\n    constantCoeff A = 0 ∧\n    coeff 1 A = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x-A(x))=\\frac{x^2}{1-x^2}.\n$$",
+      "id": "source-composition-equation",
+      "lean_fragment": "A.subst (X - A) = X ^ 2 * invOfUnit (1 - X ^ 2) 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target fixes the sequence by asserting that the displayed equation has a unique solution in $\\mathbb{Z}[[x]]$ with vanishing constant and linear coefficients.",
+      "id": "unique-normalized-solution",
+      "lean_fragment": "    (∀ F : PowerSeries ℤ, constantCoeff F = 0 → coeff 1 F = 0 →\n      F.subst (X - F) = X ^ 2 * invOfUnit (1 - X ^ 2) 1 → F = A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that, for every $n\\ge 2$, $a(n)$ is odd if and only if $n=2\\,\\mathrm{A004760}(k)$ for some integer $k>1$.",
+      "id": "source-parity-biconditional",
+      "lean_fragment": "    ∀ n : ℕ, Odd (coeff n A) ↔ n = 2 ∨\n      ∃ m j : ℕ, n = 2 * m ∧ 3 * 2 ^ j ≤ m ∧ m < 4 * 2 ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, $a(n)$ is odd exactly when $n=2$ or $n=2m$ for some $m,j\\in\\mathbb{N}$ with $3\\cdot 2^j\\le m<4\\cdot 2^j$.",
+      "id": "binary-prefix-index-bridge",
+      "lean_fragment": "      ∃ m j : ℕ, n = 2 * m ∧ 3 * 2 ^ j ≤ m ∧ m < 4 * 2 ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It states the parity equivalence for every $n\\in\\mathbb{N}$, with the resulting zero coefficients at $n=0,1$.",
+      "id": "zero-extension",
+      "lean_fragment": "    ∀ n : ℕ, Odd (coeff n A) ↔ n = 2 ∨",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d36213692f7fffb3108505d47fd81ca3658dccf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition identifies the unique normalized integral formal solution and states the entire parity biconditional, including degrees 0 and 1.",
+      "credit": "Paul D. Hanna proposed the parity conjecture in the 2025 OEIS A380558 entry, which also records a reversion formula. TrureTuring supplies the later integral identification and the complete parity proof in D5.S1.Recurrence.Parity.A380558.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The conjecture determines the parity of every coefficient in an implicitly defined ordinary generating series. For even indices the test uses the leading binary digits of half the index.",
+      "statement": "The OEIS sequence A380558 starts at $n=2$. Let $a(n)=[x^n]A(x)$, where $A(x)=\\sum_{n\\ge 2}a(n)x^n$ is specified by the formal identity\n\n$$\nA(x-A(x))=\\frac{x^2}{1-x^2}.\n$$\n\nHanna conjectured that, for every $n\\ge 2$, $a(n)$ is odd if and only if $n=2\\,\\mathrm{A004760}(k)$ for some integer $k>1$. The sequence A004760 lists the nonnegative integers whose binary expansions do not begin with $10$. It is indexed from $1$, with first terms $0,1,3,6,7,\\ldots$.\n\nEquivalently, $a(n)$ is odd exactly when $n=2$ or $n=2m$ for some $m,j\\in\\mathbb{N}$ with $3\\cdot 2^j\\le m<4\\cdot 2^j$. The exceptional index $n=2$ corresponds to the value $1$ in A004760. Each later retained value begins with $11$ in binary.\n\nThe Lean target fixes the sequence by asserting that the displayed equation has a unique solution in $\\mathbb{Z}[[x]]$ with vanishing constant and linear coefficients. It states the parity equivalence for every $n\\in\\mathbb{N}$, with the resulting zero coefficients at $n=0,1$.",
+      "title": "Hanna’s parity conjecture for OEIS A380558"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题断言整系数规范化解存在且唯一，并给出所有自然数次数的双向奇偶性刻画，包含自然延拓的零次与一次项。",
+      "credit": "Paul D. Hanna 在 2025 年的 OEIS A380558 条目中提出奇偶性猜想，条目也已刊载反演公式。TrureTuring 的固定 Lean 声明证明整系数级数的刻画和完整的奇偶性等价式。",
+      "motivation": "这个猜想对形式复合方程确定的普通生成级数给出逐项奇偶性判据。对偶数下标，判据取决于下标一半的二进制前缀。",
+      "statement": "OEIS 数列 A380558 从 $n=2$ 开始。设 $a(n)=[x^n]A(x)$，其中 $A(x)=\\sum_{n\\ge 2}a(n)x^n$ 由下列形式恒等式确定。\n\n$$\nA(x-A(x))=\\frac{x^2}{1-x^2}.\n$$\n\nHanna 猜想，对每个 $n\\ge 2$，$a(n)$ 为奇数当且仅当存在整数 $k>1$，使得 $n=2\\,\\mathrm{A004760}(k)$。A004760 依次列出二进制展开不以 $10$ 开头的非负整数，下标从 $1$ 开始，前几项为 $0,1,3,6,7,\\ldots$。\n\n等价地，$a(n)$ 为奇数当且仅当 $n=2$，或存在 $m,j\\in\\mathbb{N}$，使得 $n=2m$ 且 $3\\cdot 2^j\\le m<4\\cdot 2^j$。特殊下标 $n=2$ 对应 A004760 中的数值 $1$，此后保留的各项在二进制中均以 $11$ 开头。\n\nLean 目标用上述方程在 $\\mathbb{Z}[[x]]$ 中常数项和一次项均为零的唯一解来确定数列，并对每个 $n\\in\\mathbb{N}$ 陈述奇偶性等价式，其中 $n=0,1$ 的系数自然为零。",
+      "title": "Hanna 关于 OEIS A380558 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114806-E194-hanna-a380558-parity",
+  "review_scope": {
+    "boundary_cases": "Degrees 0 and 1 are normalized to zero. Degree 2 corresponds to retained value 1. Degree 6 comes from m = 3 in the first interval, whose upper endpoint m = 4 is excluded.",
+    "correspondence": {
+      "conclusion": "There exists a unique normalized integral solution to the equation, and its coefficients satisfy the complete positive parity biconditional.",
+      "correspondence": "The half-open dyadic intervals are exactly the binary-prefix 11 values. Doubling those values and separately doubling 1 yields exactly the source indices.",
+      "definitions": "The coefficient notation uses an ordinary integral series. The source A004760 condition selects value 1 and the natural numbers with leading bits 11.",
+      "hypotheses": "The two vanishing coefficients are encoded by the source series lower limit. The inner series has constant term 0 and the denominator has constant term 1.",
+      "reviewer": "site-review-1n3qP_MMyj12_LJWlG2aqU7_sKvwO5vPRjvoQneQXdI",
+      "scope": "The audit covers Hanna’s full A380558 parity conjecture with its defining data. The source reversion transform is already published. A380678 and A185897 have separate conjectures.",
+      "source_statement": "OEIS A380558 revision 12 gives offset 2, an ordinary generating function starting in degree 2, FORMULA (1), and a parity biconditional in COMMENTS."
+    },
+    "dependencies": "Mathlib provides integral power series, formal substitution, reciprocal of a series with constant coefficient one, coefficient extraction, and integer parity.",
+    "domains": "A and candidate F lie in the integral formal power series ring. The degree n and witnesses m and j lie in ℕ, and the source index k is an integer strictly greater than one.",
+    "nonvacuity": "Existence is an explicit target obligation with the integral series as a witness. The source begins with odd coefficient 1 at degree 2 and even coefficient 2 at degree 3.",
+    "preparer": "site-publication-3d36213692f7fffb3108505d47fd81ca3658dccf",
+    "reviewer": "site-review-1n3qP_MMyj12_LJWlG2aqU7_sKvwO5vPRjvoQneQXdI",
+    "source_sha256": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0",
+    "target_digest": "81977d556bb602a02c3c9c43140a832fbd82617849e3352ef23d571245224e2b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A380558, revision 12, COMMENTS (%C), the sentence beginning “Conjecture: a(n) is odd iff”. The FORMULA preamble and (1) specify the generating series, and OFFSET (%O) gives its starting index 2.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture recorded in OEIS A380558. TrureTuring proved the full equivalence and constructed and identified the unique normalized integral series in D5.S1.Recurrence.Parity.A380558.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "3d36213692f7fffb3108505d47fd81ca3658dccf",
+    "sha256": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0"
+  },
+  "source_digest": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0",
+  "sources": {
+    "README.md": {
+      "sha256": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : PowerSeries ℤ,\n    constantCoeff A = 0 ∧\n    coeff 1 A = 0 ∧\n    A.subst (X - A) = X ^ 2 * invOfUnit (1 - X ^ 2) 1 ∧\n    (∀ F : PowerSeries ℤ, constantCoeff F = 0 → coeff 1 F = 0 →\n      F.subst (X - F) = X ^ 2 * invOfUnit (1 - X ^ 2) 1 → F = A) ∧\n    ∀ n : ℕ, Odd (coeff n A) ↔ n = 2 ∨\n      ∃ m j : ℕ, n = 2 * m ∧ 3 * 2 ^ j ≤ m ∧ m < 4 * 2 ^ j\n",
+    "state": "preparing",
+    "target_digest": "81977d556bb602a02c3c9c43140a832fbd82617849e3352ef23d571245224e2b"
+  },
+  "target_id": "proposition"
+}
