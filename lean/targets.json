@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114806-E194-hanna-a380558-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The OEIS sequence A380558 starts at $n=2$. Let $a(n)=[x^n]A(x)$, where $A(x)=\\sum_{n\\ge 2}a(n)x^n$ is specified by the formal identity\n\n$$\nA(x-A(x))=\\frac{x^2}{1-x^2}.\n$$\n\nHanna conjectured that, for every $n\\ge 2$, $a(n)$ is odd if and only if $n=2\\,\\mathrm{A004760}(k)$ for some integer $k>1$. The sequence A004760 lists the nonnegative integers whose binary expansions do not begin with $10$. It is indexed from $1$, with first terms $0,1,3,6,7,\\ldots$.\n\nEquivalently, $a(n)$ is odd exactly when $n=2$ or $n=2m$ for some $m,j\\in\\mathbb{N}$ with $3\\cdot 2^j\\le m<4\\cdot 2^j$. The exceptional index $n=2$ corresponds to the value $1$ in A004760. Each later retained value begins with $11$ in binary.\n\nThe Lean target fixes the sequence by asserting that the displayed equation has a unique solution in $\\mathbb{Z}[[x]]$ with vanishing constant and linear coefficients. It states the parity equivalence for every $n\\in\\mathbb{N}$, with the resulting zero coefficients at $n=0,1$.",
+          "title": "Hanna’s parity conjecture for OEIS A380558",
+          "value": "The conjecture determines the parity of every coefficient defined by a composition equation using the initial binary digits of half its index."
+        },
+        "zh": {
+          "statement": "OEIS 数列 A380558 从 $n=2$ 开始。设 $a(n)=[x^n]A(x)$，其中 $A(x)=\\sum_{n\\ge 2}a(n)x^n$ 由下列形式恒等式确定。\n\n$$\nA(x-A(x))=\\frac{x^2}{1-x^2}.\n$$\n\nHanna 猜想，对每个 $n\\ge 2$，$a(n)$ 为奇数当且仅当存在整数 $k>1$，使得 $n=2\\,\\mathrm{A004760}(k)$。A004760 依次列出二进制展开不以 $10$ 开头的非负整数，下标从 $1$ 开始，前几项为 $0,1,3,6,7,\\ldots$。\n\n等价地，$a(n)$ 为奇数当且仅当 $n=2$，或存在 $m,j\\in\\mathbb{N}$，使得 $n=2m$ 且 $3\\cdot 2^j\\le m<4\\cdot 2^j$。特殊下标 $n=2$ 对应 A004760 中的数值 $1$，此后保留的各项在二进制中均以 $11$ 开头。\n\nLean 目标用上述方程在 $\\mathbb{Z}[[x]]$ 中常数项和一次项均为零的唯一解来确定数列，并对每个 $n\\in\\mathbb{N}$ 陈述奇偶性等价式，其中 $n=0,1$ 的系数自然为零。",
+          "title": "Hanna 关于 OEIS A380558 的奇偶性猜想",
+          "value": "这一猜想用下标一半的二进制前缀，刻画了由复合方程确定的每一项系数的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A380558, revision 12, COMMENTS (%C), the sentence beginning “Conjecture: a(n) is odd iff”. The FORMULA preamble and (1) specify the generating series, and OFFSET (%O) gives its starting index 2.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture recorded in OEIS A380558. TrureTuring proved the full equivalence and constructed and identified the unique normalized integral series in D5.S1.Recurrence.Parity.A380558.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "3d36213692f7fffb3108505d47fd81ca3658dccf",
+        "sha256": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0"
+      },
+      "state": "preparing",
+      "target_digest": "81977d556bb602a02c3c9c43140a832fbd82617849e3352ef23d571245224e2b"
+    }
+  }
 }
