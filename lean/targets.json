@@ -24,6 +24,30 @@
           "value": "这一猜想用下标一半的二进制前缀，刻画了由复合方程确定的每一项系数的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees 0 and 1 are normalized to zero. Degree 2 corresponds to retained value 1. Degree 6 comes from m = 3 in the first interval, whose upper endpoint m = 4 is excluded.",
+        "correspondence": {
+          "conclusion": "There exists a unique normalized integral solution to the equation, and its coefficients satisfy the complete positive parity biconditional.",
+          "correspondence": "The half-open dyadic intervals are exactly the binary-prefix 11 values. Doubling those values and separately doubling 1 yields exactly the source indices.",
+          "definitions": "The coefficient notation uses an ordinary integral series. The source A004760 condition selects value 1 and the natural numbers with leading bits 11.",
+          "hypotheses": "The two vanishing coefficients are encoded by the source series lower limit. The inner series has constant term 0 and the denominator has constant term 1.",
+          "reviewer": "site-review-1n3qP_MMyj12_LJWlG2aqU7_sKvwO5vPRjvoQneQXdI",
+          "scope": "The audit covers Hanna’s full A380558 parity conjecture with its defining data. The source reversion transform is already published. A380678 and A185897 have separate conjectures.",
+          "source_statement": "OEIS A380558 revision 12 gives offset 2, an ordinary generating function starting in degree 2, FORMULA (1), and a parity biconditional in COMMENTS."
+        },
+        "dependencies": "Mathlib provides integral power series, formal substitution, reciprocal of a series with constant coefficient one, coefficient extraction, and integer parity.",
+        "domains": "A and candidate F lie in the integral formal power series ring. The degree n and witnesses m and j lie in ℕ, and the source index k is an integer strictly greater than one.",
+        "evidence": {
+          "audit_sha256": "ec257e0cda7ffd86c0f9bf58e1c90cde6c3ea923167b8227c7e722fdecb2d580",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae13ef6a238af92355f1acaf468b2c1d9cf466847322713b09082bbd50bbacb8"
+        },
+        "nonvacuity": "Existence is an explicit target obligation with the integral series as a witness. The source begins with odd coefficient 1 at degree 2 and even coefficient 2 at degree 3.",
+        "preparer": "site-publication-3d36213692f7fffb3108505d47fd81ca3658dccf",
+        "reviewer": "site-review-1n3qP_MMyj12_LJWlG2aqU7_sKvwO5vPRjvoQneQXdI",
+        "source_sha256": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0",
+        "target_digest": "81977d556bb602a02c3c9c43140a832fbd82617849e3352ef23d571245224e2b"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "3d36213692f7fffb3108505d47fd81ca3658dccf",
         "sha256": "5197fadbcdf6b804376314e68a491178e89245bd911059abd38baaf6d094e3f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81977d556bb602a02c3c9c43140a832fbd82617849e3352ef23d571245224e2b"
     }
   }
